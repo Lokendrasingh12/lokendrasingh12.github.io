@@ -19,33 +19,56 @@ body{background:var(--paper);color:var(--ink)}.wrap{width:min(1290px,calc(100% -
 @media(max-width:760px){.wrap{width:calc(100% - 1.6rem)}.h-grid,.incident-grid{grid-template-columns:1fr}.hero-blurb{display:grid;grid-template-columns:auto 1fr;column-gap:.65rem;align-items:center}.hero-blurb p{margin:0 0 .45rem}.hero-blurb .pill{grid-column:2;justify-self:start}.big-plus{font-size:3rem;margin:0}.hero4{margin-bottom:2.3rem}.top nav{gap:.5rem}.top nav a:last-child{display:inline}.journey,.incident,.hire{margin-bottom:2.6rem}}
 @media(max-width:530px){.top{font-size:.68rem}.h-index,.strap{font-size:.6rem}.chart-header{padding:.6rem .5rem;letter-spacing:0}.chart{padding:.6rem .45rem}.chart-axis{display:none}.lane{grid-template-columns:4.3rem 1fr}.lane>div{background:none}.lane button{margin-left:0;width:100%;min-width:0;white-space:normal}.milestones article{min-height:0;padding:.75rem .6rem}}
 
-.scroll-meter{position:fixed;z-index:5;top:0;left:0;width:100%;height:4px;pointer-events:none;transform-origin:left;transform:scaleX(var(--reading,0));background:#fff0e4;mix-blend-mode:difference}
-.hero4{--lift:0px;--turn:-12deg;--grid-x:0px}
-.hero4 .h-grid{background-position:var(--grid-x) center}
-.hero4 .big-plus{transform:translateY(var(--lift)) rotate(var(--turn))}
-.hero4 .h-index a{display:inline-block}
-[data-enter]{--shift:22px;--wait:0ms}
-[data-enter="project"]:nth-child(2){--wait:75ms}
-[data-enter="project"]:nth-child(3){--wait:150ms}
+
+.scroll-meter{position:fixed;z-index:5;top:0;left:0;width:100%;height:3px;pointer-events:none;transform-origin:left;transform:scaleX(var(--reading,0));background:#fff0e4;mix-blend-mode:difference}
+.hero4 h1{font-size:clamp(4.25rem,11.6vw,11.25rem);line-height:.94;letter-spacing:-.077em;margin:0 0 .08em}
+.name-line{display:block;overflow:hidden;padding:.035em 0 .075em;margin:0}
+.name-line>span{display:block}
+.hero4 .big-plus{transform:none;line-height:1;margin:0 0 .65rem}
 @media(prefers-reduced-motion:no-preference){
- [data-enter].arrived .titlebar h2,[data-enter].arrived .incident-grid h2,[data-enter].arrived .hire h2{animation:paper-reveal 620ms cubic-bezier(.18,.78,.25,1) both}
- [data-enter="project"].arrived .art{animation:project-wipe 620ms cubic-bezier(.18,.78,.25,1) var(--wait) both}
- [data-enter="project"].arrived .project-copy{animation:paper-reveal 540ms cubic-bezier(.18,.78,.25,1) var(--wait) both}
- .journey.arrived .lane button{animation:lane-draw 650ms cubic-bezier(.15,.75,.25,1) both;transform-origin:left center}
- .journey.arrived .lane:nth-of-type(3) button{animation-delay:85ms}
- .journey.arrived .lane:nth-of-type(4) button{animation-delay:170ms}
- .milestones article.active-beat{animation:milestone-shift 220ms ease-out both}
- .incident.arrived .incident-grid>div:nth-child(2){animation:paper-reveal 600ms ease-out 100ms both}
- [data-enter]:focus-within :is(h2,.art,.project-copy,.lane button){animation:none!important}
+ .hero4 .name-line>span{animation:name-rise 850ms cubic-bezier(.17,.83,.24,1) both}
+ .hero4 .name-line:nth-child(2)>span{animation-delay:135ms}
+ .journey.arrived .titlebar h2,.project-section.arrived .titlebar h2,.incident.arrived h2,.hire.arrived h2{animation:section-text-reveal 820ms cubic-bezier(.18,.78,.25,1) both}
+ .project-card.arrived .art{animation:section-text-reveal 780ms cubic-bezier(.18,.78,.25,1) both}
+ .journey.arrived .lane button{animation:timeline-fill 720ms cubic-bezier(.2,.8,.25,1) both;transform-origin:left center}
+ .journey.arrived .lane:nth-of-type(3) button{animation-delay:90ms}
+ .journey.arrived .lane:nth-of-type(4) button{animation-delay:180ms}
+ .milestones article.active-beat{animation:milestone-fade 240ms ease-out both}
+ [data-enter]:focus-within :is(h2,.art,.lane button){animation:none!important}
+ .project-card:hover :is(.tower,.orbit,.mesh){transform:none}
 }
-@keyframes paper-reveal{from{transform:translateY(var(--shift,22px));opacity:.45}to{transform:translateY(0);opacity:1}}
-@keyframes project-wipe{from{clip-path:inset(0 0 36% 0);opacity:.65}to{clip-path:inset(0);opacity:1}}
-@keyframes lane-draw{from{transform:scaleX(.52);opacity:.56}to{transform:scaleX(1);opacity:1}}
-@keyframes milestone-shift{from{transform:translateY(5px);opacity:.65}to{transform:translateY(0);opacity:1}}
-@media(max-width:620px){[data-enter]{--shift:12px}[data-enter="project"]{--wait:0ms!important}.hero4 .h-grid{background-position:0 center}}
-@media(prefers-reduced-motion:reduce){.scroll-meter{display:none}.hero4 .big-plus{transform:rotate(-12deg)}.hero4 .h-grid{background-position:0 center}}
-</style></head><body><div class="scroll-meter" aria-hidden="true"></div><a class="skip" href="#main">Skip to content</a><header class="wrap top"><a class="wordmark" href="#main"><span class="mark">LS</span> LOKENDRA SINGH</a><nav aria-label="Primary"><a href="#journey">Journey</a><a href="#projects">Work</a><a class="hire-nav" href="#hire">Hire Me ↗</a></nav></header>
-<main class="wrap" id="main"><section class="hero4" aria-labelledby="headline"><div class="h-index"><span>INDEPENDENT PORTFOLIO / 01</span><span>NOIDA, INDIA</span></div><div class="h-grid"><div><p class="eyebrow">From computer science to backend engineering</p><h1 id="headline">Lokendra<br><span>Singh.</span></h1></div><div class="hero-blurb"><span class="big-plus" aria-hidden="true">✳</span><p>Backend-focused software engineer. I build APIs, background jobs and integrations, and trace failures when they don’t behave as expected.</p><a href="#journey" class="pill">See my journey <span aria-hidden="true">↘</span></a></div></div><div class="h-index hero-bottom"><span>NODE.JS / EXPRESS / POSTGRESQL</span><a href="#projects">SELECTED WORK ↓</a></div></section><section id="journey" class="journey" data-enter="journey" aria-labelledby="journey-title"><div class="strap"><span>01 / THE JOURNEY</span><span>EDUCATION + EXPERIENCE</span></div><div class="titlebar"><div><p class="eyebrow">The path so far</p><h2 id="journey-title">From coursework<br>to shipping software.</h2></div><p class="work-lead">I started at Wingman Partners while completing my B.Tech, and grew from software trainee into a software engineer.</p></div>
+@keyframes name-rise{from{transform:translateY(103%)}to{transform:translateY(0)}}
+@keyframes section-text-reveal{from{clip-path:inset(0 0 85% 0);opacity:.48}to{clip-path:inset(0);opacity:1}}
+@keyframes timeline-fill{from{clip-path:inset(0 70% 0 0)}to{clip-path:inset(0)}}
+@keyframes milestone-fade{from{opacity:.66}to{opacity:1}}
+@media(max-width:760px){.hero4 h1{font-size:clamp(3rem,11.9vw,5.5rem);line-height:.99;letter-spacing:-.052em}.h-grid{padding:2.2rem 0 1.2rem;gap:1.25rem}.name-line{padding:.04em 0 .07em}.hero-blurb{align-items:start}.hero-blurb .big-plus{font-size:2.35rem;margin:0 .1rem 0 0}.hero-blurb p{max-width:36ch}.h-index{font-size:.63rem;letter-spacing:.065em}}
+@media(max-width:390px){.hero4 h1{font-size:clamp(2.75rem,11.6vw,3.25rem);line-height:1.02;letter-spacing:-.048em}.hero4 .h-grid .eyebrow{margin-bottom:.8rem}}
+@media(prefers-reduced-motion:reduce){.scroll-meter{display:none}.project-card:hover :is(.tower,.orbit,.mesh){transform:none}}
+
+.work-motion{display:none}
+@media(prefers-reduced-motion:no-preference){
+ .motion-ready .work-motion{display:block;position:relative;height:250svh;margin:0 0 3.5rem;scroll-margin-top:0}
+ .work-sticky{--phase:0;position:sticky;top:0;height:92svh;min-height:460px;overflow:hidden;isolation:isolate;background:#241412;color:#ff674c;border:2px solid #221712;perspective:950px}
+ .work-gridlines{position:absolute;inset:-20%;background:radial-gradient(circle,#fa7757aa 1px,transparent 1.8px) 0 0/17px 17px;transform:translateY(calc(var(--phase) * -85px)) rotateX(22deg);opacity:.7}
+ .work-letterfield{position:absolute;inset:-6% -65%;display:grid;grid-template-rows:repeat(4,1fr);align-items:center;justify-items:center;transform:rotate(-9deg) rotateY(calc(-9deg + var(--phase) * 17deg));pointer-events:none;user-select:none}
+ .work-letterfield span{display:block;white-space:nowrap;font:900 clamp(5.1rem,19svh,13rem)/.76 system-ui;letter-spacing:.09em;text-shadow:0 5px #993527;will-change:transform}
+ .work-letterfield span:nth-child(1){transform:translateX(calc(12% - var(--phase) * 36%))}
+ .work-letterfield span:nth-child(2){transform:translateX(calc(-16% + var(--phase) * 39%))}
+ .work-letterfield span:nth-child(3){transform:translateX(calc(17% - var(--phase) * 41%))}
+ .work-letterfield span:nth-child(4){transform:translateX(calc(-11% + var(--phase) * 36%))}
+ .work-preview{position:absolute;inset:0;z-index:1;display:grid;place-items:center;pointer-events:none}
+ .work-slide{grid-area:1/1;width:min(74%,36rem);aspect-ratio:1.7;display:flex;flex-direction:column;justify-content:space-between;gap:.55rem;padding:clamp(.95rem,3vw,1.8rem);border:3px solid #231813;box-shadow:10px 12px 0 #1b100db0;background:#f4e7d9;color:#281612;opacity:0;transform:translateY(12%) scale(.94) rotate(-5deg);transition:opacity .27s ease,transform .5s cubic-bezier(.2,.75,.25,1)}
+ .work-slide.two{background:#ffba9b}
+ .work-slide.three{background:#edc3d7}
+ .work-slide span,.work-slide small{font:700 clamp(.56rem,1.65vw,.77rem)/1.35 var(--mono);letter-spacing:.07em}
+ .work-slide strong{font-size:clamp(1.42rem,5vw,3.85rem);font-weight:850;letter-spacing:-.08em;line-height:.89}
+ .work-sticky[data-scene="0"] .one,.work-sticky[data-scene="1"] .two,.work-sticky[data-scene="2"] .three{opacity:1;transform:translateY(calc(2% - var(--phase) * 6%)) scale(1) rotate(calc(-2deg + var(--phase) * 4deg));z-index:1}
+ .work-scene-nav{position:absolute;inset:auto .8rem .8rem;z-index:2;display:flex;justify-content:space-between;align-items:center;gap:.5rem;font:700 .73rem/1.3 var(--mono)}
+ .work-scene-nav span,.work-scene-nav a{background:#241412;color:#fff2e9;padding:.6rem;border:1px solid #ce745f}
+ @media(max-width:620px){.motion-ready .work-motion{height:210svh;margin-bottom:2.4rem}.work-sticky{height:82svh;min-height:390px}.work-letterfield span{font-size:clamp(4.5rem,15svh,9rem)}.work-slide{width:79%;min-height:10rem}.work-scene-nav{inset:auto .5rem .5rem;font-size:.64rem}}
+}
+</style></head><body><div class="scroll-meter" aria-hidden="true"></div><a class="skip" href="#main">Skip to content</a><header class="wrap top"><a class="wordmark" href="#main"><span class="mark">LS</span> LOKENDRA SINGH</a><nav aria-label="Primary"><a href="#journey">Journey</a><a href="#projects" data-work-link>Work</a><a class="hire-nav" href="#hire">Hire Me ↗</a></nav></header>
+<main class="wrap" id="main"><section class="hero4" aria-labelledby="headline"><div class="h-index"><span>INDEPENDENT PORTFOLIO / 01</span><span>NOIDA, INDIA</span></div><div class="h-grid"><div><p class="eyebrow">From computer science to backend engineering</p><h1 id="headline"><span class="name-line"><span>Lokendra</span></span><span class="name-line"><span>Singh.</span></span></h1></div><div class="hero-blurb"><span class="big-plus" aria-hidden="true">✳</span><p>Backend-focused software engineer. I build APIs, background jobs and integrations, and trace failures when they don’t behave as expected.</p><a href="#journey" class="pill">See my journey <span aria-hidden="true">↘</span></a></div></div><div class="h-index hero-bottom"><span>NODE.JS / EXPRESS / POSTGRESQL</span><a href="#projects">SELECTED WORK ↓</a></div></section><section id="journey" class="journey" data-enter="journey" aria-labelledby="journey-title"><div class="strap"><span>01 / THE JOURNEY</span><span>EDUCATION + EXPERIENCE</span></div><div class="titlebar"><div><p class="eyebrow">The path so far</p><h2 id="journey-title">From coursework<br>to shipping software.</h2></div><p class="work-lead">I started at Wingman Partners while completing my B.Tech, and grew from software trainee into a software engineer.</p></div>
 <div class="chart-shell"><div class="chart-header"><span>PATH / SELECT A MILESTONE</span><span>2018 — PRESENT</span></div><div class="chart" role="group" aria-label="Education and career timeline">
 <div class="chart-axis" aria-hidden="true"><span>2018</span><span>2020</span><span>2022</span><span>2024</span><span>2026</span></div>
 <div class="lane"><span>Diploma</span><div><button type="button" data-milestone="diploma" aria-pressed="false" style="--start:0%;--length:36.63%">2018–2021</button></div></div>
@@ -55,7 +78,13 @@ body{background:var(--paper);color:var(--ink)}.wrap{width:min(1290px,calc(100% -
 <article data-milestone-panel="diploma"><p class="eyebrow">Jul 2018 – Aug 2021 · M G Polytechnic</p><h3>Diploma in Computer Science &amp; Engineering</h3><p>Hathras, Uttar Pradesh.</p></article>
 <article data-milestone-panel="degree"><p class="eyebrow">Nov 2021 – May 2024 · Galgotias University</p><h3>B.Tech in Computer Science &amp; Engineering</h3><p>Greater Noida, Uttar Pradesh. My final year overlapped with the start of my software engineering career.</p></article>
 <article data-milestone-panel="work"><p class="eyebrow">Oct 2023 – Present · Wingman Partners</p><h3>Software Trainee → Software Engineer</h3><p>3+ years of experience, including the trainee period. I’ve owned features through design and delivery, from REST APIs and database workflows to third-party integrations, testing, and Dev/QA investigations.</p></article>
-</div></div></section><section id="projects" class="project-section" data-enter="heading"><div class="titlebar"><div><p class="eyebrow">01 / Selected engineering work</p><h2>Three systems.<br>Three decisions.</h2></div><p class="work-lead">The architecture sketches are originals using illustrative data. No employer code or customer information.</p></div>
+</div></div></section><section class="work-motion" id="work-motion" aria-label="Animated work introduction"><div class="work-sticky" data-scene="0"><div class="work-gridlines" aria-hidden="true"></div>
+<div class="work-letterfield" aria-hidden="true"><span>W W W W W W W</span><span>O O O O O O O</span><span>R R R R R R R</span><span>K K K K K K K</span></div>
+<div class="work-preview" aria-hidden="true">
+<div class="work-slide one"><span>01 / SYSTEM DESIGN</span><strong>Licensing for<br>two deployments.</strong><small>ACTIVATE → VALIDATE → ENFORCE</small></div>
+<div class="work-slide two"><span>02 / RELIABILITY</span><strong>Reminders that<br>send once.</strong><small>SCHEDULE → CHECK → DISPATCH</small></div>
+<div class="work-slide three"><span>03 / INTEGRATIONS</span><strong>External APIs.<br>One useful view.</strong><small>CONNECT → MAP → DELIVER</small></div>
+</div><div class="work-scene-nav"><span aria-hidden="true" id="work-progress">01 / 03</span><a href="#projects">Skip to case studies ↓</a></div></div></section><section id="projects" class="project-section" data-enter="heading"><div class="titlebar"><div><p class="eyebrow">01 / Selected engineering work</p><h2>Three systems.<br>Three decisions.</h2></div><p class="work-lead">The architecture sketches are originals using illustrative data. No employer code or customer information.</p></div>
 <div class="work-grid">
 <article class="project-card" data-enter="project"><div class="art access" aria-hidden="true"><div class="art-label">01 / ENTITLEMENTS</div><div class="tower"><i></i><i></i><i></i></div><div class="art-caption">LICENSE VERIFIED</div></div><div class="project-copy"><p class="eyebrow">Access control</p><h3>One license, two deployment models</h3><p>SaaS and on-prem customers needed the same licensing rules without duplicating checks across routes.</p><details><summary>Read the engineering decision <span aria-hidden="true">+</span></summary><p>I implemented signed activation and expiry checks, then enforced feature access and usage limits in Express middleware. This kept entitlement checks in one place rather than in individual endpoints.</p></details></div></article>
 <article class="project-card" data-enter="project"><div class="art dispatch" aria-hidden="true"><div class="art-label">02 / BACKGROUND JOBS</div><div class="orbit"><i></i><i></i><i></i></div><div class="art-caption">DELIVER ONCE PER DAY</div></div><div class="project-copy"><p class="eyebrow">Reliability</p><h3>Reminders that don’t send twice</h3><p>A scheduler running repeatedly had to honour each team’s local delivery time without disturbing other tenants.</p><details><summary>Read the engineering decision <span aria-hidden="true">+</span></summary><p>I scoped duplicate protection to each recipient and delivery date, and isolated failures so one bad delivery didn’t stop the rest. A successful send today doesn’t block tomorrow’s reminder.</p></details></div></article>
@@ -69,8 +98,9 @@ for(const b of milestoneBtns)b.addEventListener('click',()=>chooseMilestone(b.da
 chooseMilestone('work');
 
 const motionPreference=window.matchMedia('(prefers-reduced-motion: reduce)');
-const narrowScreen=window.matchMedia('(max-width: 620px)');
-const motionHero=document.querySelector('.hero4');
+
+
+const workMotion=document.getElementById('work-motion');const workStage=workMotion.querySelector('.work-sticky');const workProgress=document.getElementById('work-progress');const workNav=document.querySelector('[data-work-link]');
 const motionNodes=[...document.querySelectorAll('[data-enter]')];
 let revealObserver,paintPending=false;
 function drawMotion(){
@@ -80,16 +110,20 @@ function drawMotion(){
   const y=Math.max(0,window.scrollY);
   const travel=Math.max(1,root.scrollHeight-root.clientHeight);
   root.style.setProperty('--reading',Math.min(1,y/travel).toFixed(4));
-  if(y<1400){
-    const drift=Math.min(52,y*(narrowScreen.matches?.034:.10));
-    motionHero.style.setProperty('--lift',drift.toFixed(1)+'px');
-    motionHero.style.setProperty('--turn',(-12+drift*.6).toFixed(1)+'deg');
-    motionHero.style.setProperty('--grid-x',(-drift*.62).toFixed(1)+'px');
-  }
+
+  const box=workMotion.getBoundingClientRect();
+  const span=Math.max(1,workMotion.offsetHeight-workStage.offsetHeight);
+  const phase=Math.max(0,Math.min(1,-box.top/span));
+  workStage.style.setProperty('--phase',phase.toFixed(4));
+  const scene=phase<.33?0:phase<.66?1:2;
+  if(Number(workStage.dataset.scene)!==scene){workStage.dataset.scene=String(scene);workProgress.textContent='0'+(scene+1)+' / 03';}
+
 }
 function requestMotion(){if(!motionPreference.matches&&!paintPending){paintPending=true;window.requestAnimationFrame(drawMotion);}}
 function setMotion(){
   if(revealObserver)revealObserver.disconnect();
+  document.documentElement.classList.toggle('motion-ready',!motionPreference.matches);
+  workNav.setAttribute('href',motionPreference.matches?'#projects':'#work-motion');
   if(motionPreference.matches){motionNodes.forEach(n=>n.classList.remove('arrived'));return;}
   if('IntersectionObserver' in window){
     revealObserver=new IntersectionObserver((entries,obs)=>{
